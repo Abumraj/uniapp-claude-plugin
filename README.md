@@ -24,7 +24,7 @@ The plugin has five skills, which Claude picks from what you ask:
 
 ## What it connects to
 
-The plugin adds one remote MCP server, `uniapp-study`, at `https://uniappai.com/api/study-mcp`. It is the same server as the UniApp connector in Claude's directory. You sign in with UniApp's own sign-in page (OAuth with PKCE); the plugin holds no passwords or API keys.
+The plugin adds one remote MCP server, `uniapp-study`. **This test build points at UniApp's staging server, `https://staging.uniappai.com/api/study-mcp`, so sign in with a UniApp staging account.** After the staging test it moves to the production server, `https://uniappai.com/api/study-mcp`, the same server as the UniApp connector in Claude's directory. You sign in with UniApp's own sign-in page (OAuth with PKCE); the plugin holds no passwords or API keys.
 
 When a skill runs, Claude calls UniApp's study tools on that server to read and update your own study records: your courses and notes, questions and tests, flashcards, weak topics, study plan, learning-mode choices, and notes Claude keeps about how you like to learn (which you can see and delete in the app). The plugin sends nothing to any other service, runs no code on your computer and has no hooks or scripts. The server cannot reach your wallet or payments.
 

@@ -2,7 +2,7 @@
   "mcpServers": {
     "uniapp-study": {
       "type": "http",
-      "url": "https://uniappai.com/api/study-mcp"
+      "url": "https://staging.uniappai.com/api/study-mcp"
     }
   }
 }
