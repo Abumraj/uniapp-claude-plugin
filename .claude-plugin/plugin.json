@@ -1,0 +1,19 @@
+{
+  "name": "uniapp-study",
+  "displayName": "UniApp Study",
+  "version": "1.0.0",
+  "description": "Study your own UniApp courses with Claude: lessons in the learning mode you pick, practice tests on UniApp's exam screen, Exam Mode, flashcards, exam crash courses, weekly study plans and research help, all from your verified course material.",
+  "author": {
+    "name": "Einsuma Limited",
+    "url": "https://einsuma.com"
+  },
+  "homepage": "https://uniappai.com",
+  "repository": "https://github.com/Abumraj/uniapp-claude-plugin",
+  "license": "MIT",
+  "keywords": ["education", "study", "tutor", "exam-prep", "cbt", "flashcards", "students", "nigeria"],
+  "icon": "./assets/uniapp-icon.png",
+  "documentationUrl": "https://uniappai.com/connect/claude",
+  "supportUrl": "https://einsuma.com/contact",
+  "privacyPolicyUrl": "https://einsuma.com/privacy",
+  "termsOfServiceUrl": "https://einsuma.com/terms"
+}

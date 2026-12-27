@@ -1,0 +1,16 @@
+{
+  "name": "einsuma",
+  "description": "Einsuma's plugins for Claude.",
+  "owner": {
+    "name": "Einsuma Limited",
+    "url": "https://einsuma.com"
+  },
+  "plugins": [
+    {
+      "name": "uniapp-study",
+      "source": "./",
+      "description": "Study your own UniApp courses with Claude: tutor, exam prep, tests, flashcards and study planning.",
+      "category": "education"
+    }
+  ]
+}
