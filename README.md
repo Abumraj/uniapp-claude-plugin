@@ -19,7 +19,7 @@ The plugin has five skills, which Claude picks from what you ask:
 ## Requirements
 
 - A UniApp account. Sign in to UniApp when Claude asks you to connect.
-- A Claude Pro, Max, Team or Enterprise plan. Skills run in Claude's code sandbox, so turn on **Code execution and file creation** under Settings > Capabilities (on Team and Enterprise, an Owner turns it on). On the free plan, add the UniApp connector instead: it gives the same study tools without these skills.
+- Any Claude plan, Free included, with **Code execution and file creation** (shown as "Create and edit files" in newer settings) turned on under Settings > Capabilities. Skills run in Claude's code sandbox, so they need it. On Team it is on by default; on Enterprise an Owner turns on code execution and Skills. If you can't add plugins on your plan, add the UniApp connector instead for the same study tools without these skills.
 - Some chapters are open only with a UniApp plan. When you reach a locked chapter or topic, Claude tells you and keeps teaching what is open; if you want to unlock it, Claude gives you a link to UniApp's plan page, where you choose and pay on the web. Claude does not bring up plans otherwise and does not quote prices.
 
 ## What it connects to
