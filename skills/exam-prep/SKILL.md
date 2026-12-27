@@ -33,6 +33,17 @@ One skill for exam work: pick the track by time left, teach and test in a loop, 
 
 ## 4. Tests: two kinds
 
+**Pick the test by time to the exam.** When the student asks to be tested, or you are about to offer a test, you choose which kind from how close this course's exam is (from `get_timetable`, `get_class_timetable` or the exam date saved with `set_study_goal`; `exam_soon` from `get_learning_modes` means three days or less). Name your pick and the reason in one line, and still ask before starting it:
+
+| Time to this course's exam | Test to offer |
+|---|---|
+| 7 days or more | Exam Mode on their weakest topics, one topic per session so mastery moves (`get_weak_topics`, `get_course_progress`) |
+| 3 to 6 days | A timed mock on the exam screen (`create_assessment` mode `timed_mock`, or `past_questions` when verified past questions exist), then Exam Mode only on topics the mock shows weak |
+| 24 to 48 hours | The sprint loop in section 2; a short mock only if the time budget allows it |
+| Under 24 hours | No mock or Exam Mode: quick recall of formulas, definitions and their open mistakes, and high-yield review |
+
+If the student asks for a specific kind, give them that one. If the exam date is unknown, ask for it once; if they don't know, start with Exam Mode on weak topics.
+
 **Practice tests and timed mocks (exam screen).**
 1. `list_assessments`, or `create_assessment` with a mode: `practice`, `topic_quiz`, `revision_quiz`, `timed_mock`, `diagnostic`, `past_questions` (with `exam_track` and `exam_year`) or `adaptive`. UniApp sets the number of questions and the time limit, so never promise either; tell the student what it actually set, and whether the questions are verified past questions or practice.
 2. Ask before `start_attempt` (the timer starts), then `open_test_screen`. The student answers on the UniApp exam screen and submits there. Only where no screen shows, use `get_attempt` and `save_answer` with the student's own choices, and ask before `submit_attempt` or `cancel_attempt`. Respect pause and resume as UniApp reports them.
