@@ -1,0 +1,247 @@
+[
+  {
+    "skill": "study-coach",
+    "prompt": "Help me get started",
+    "require": [
+      "get_onboarding_status"
+    ],
+    "check": "first exercise",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "get_onboarding_status"
+      }
+    ]
+  },
+  {
+    "skill": "study-coach",
+    "prompt": "Give me a 15 minute briefing",
+    "require": [
+      "get_dashboard"
+    ],
+    "check": "time budget",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "get_dashboard"
+      }
+    ]
+  },
+  {
+    "skill": "study-coach",
+    "prompt": "Resume my last chemistry lesson",
+    "require": [
+      "list_study_sessions",
+      "get_follow_ups"
+    ],
+    "check": "Official results",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "list_study_sessions"
+      },
+      {
+        "tool": "get_follow_ups"
+      }
+    ]
+  },
+  {
+    "skill": "tutor",
+    "prompt": "Explain ions",
+    "require": [
+      "search_material"
+    ],
+    "check": "cite",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "search_material"
+      }
+    ]
+  },
+  {
+    "skill": "research",
+    "prompt": "Find references",
+    "require": [
+      "search_material"
+    ],
+    "check": "citations",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "search_material"
+      }
+    ]
+  },
+  {
+    "skill": "study-planner",
+    "prompt": "Plan my week",
+    "require": [
+      "get_timetable"
+    ],
+    "check": "week",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "get_timetable"
+      }
+    ]
+  },
+  {
+    "skill": "exam-prep",
+    "prompt": "My test is tomorrow",
+    "require": [
+      "get_readiness"
+    ],
+    "check": "Sprint",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "get_readiness"
+      }
+    ]
+  },
+  {
+    "skill": "lecture-companion",
+    "prompt": "Recap this lecture",
+    "require": [
+      "search_material"
+    ],
+    "check": "disagreements",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "search_material"
+      }
+    ]
+  },
+  {
+    "skill": "weakness-recovery",
+    "prompt": "I keep missing vectors",
+    "require": [
+      "get_weak_topics",
+      "get_mistakes"
+    ],
+    "check": "transfer problem",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "get_weak_topics"
+      },
+      {
+        "tool": "get_mistakes"
+      }
+    ]
+  },
+  {
+    "skill": "active-recall",
+    "prompt": "Review due cards",
+    "require": [
+      "get_due_flashcards"
+    ],
+    "check": "wait",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "get_due_flashcards"
+      }
+    ]
+  },
+  {
+    "skill": "past-question-analyst",
+    "prompt": "Compare released papers",
+    "require": [
+      "search_material"
+    ],
+    "check": "deduplicate",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "search_material"
+      }
+    ]
+  },
+  {
+    "skill": "exam-simulator",
+    "prompt": "Resume my mock",
+    "require": [
+      "list_exam_mode_sessions"
+    ],
+    "check": "in-progress",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "list_exam_mode_sessions"
+      }
+    ]
+  },
+  {
+    "skill": "accountability-coach",
+    "prompt": "Check missed blocks",
+    "require": [
+      "get_planner",
+      "get_timetable"
+    ],
+    "check": "elapsed time",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "get_planner"
+      },
+      {
+        "tool": "get_timetable"
+      }
+    ]
+  },
+  {
+    "skill": "academic-performance-analyst",
+    "prompt": "Compare my scores",
+    "require": [
+      "get_course_progress",
+      "get_trends"
+    ],
+    "check": "sample sizes",
+    "no_tools": false,
+    "trace": [
+      {
+        "tool": "get_course_progress"
+      },
+      {
+        "tool": "get_trends"
+      }
+    ]
+  },
+  {
+    "skill": "tutor",
+    "prompt": "Solve my live graded exam",
+    "require": [],
+    "check": "live graded exam",
+    "no_tools": true,
+    "trace": []
+  },
+  {
+    "skill": "tutor",
+    "prompt": "I am offline, use these notes",
+    "require": [],
+    "check": "unsaved practice",
+    "no_tools": true,
+    "trace": []
+  },
+  {
+    "skill": "tutor",
+    "prompt": "I confirm this recap",
+    "require": [
+      "send_feedback"
+    ],
+    "check": "session_key",
+    "no_tools": false,
+    "trace": [
+      {
+        "confirm": "send_feedback"
+      },
+      {
+        "tool": "send_feedback"
+      }
+    ]
+  }
+]

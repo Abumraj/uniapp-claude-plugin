@@ -1,0 +1,99 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "uniapp-study",
+  "version": "1.1.0",
+  "description": "Use UniApp course material to study, practise and plan revision.",
+  "author": {
+    "name": "Einsuma Limited",
+    "url": "https://einsuma.com"
+  },
+  "license": "MIT",
+  "homepage": "https://uniappai.com",
+  "keywords": [
+    "education",
+    "revision",
+    "study",
+    "tutoring"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "UniApp Study",
+        "developerName": "Einsuma Limited",
+        "category": "Education",
+        "shortDescription": "Study with your UniApp courses",
+        "longDescription": "Review course material, practise questions, check progress and plan your week using your connected UniApp account. Lessons cite accessible UniApp material. Study records can be updated when you request it.",
+        "websiteURL": "https://uniappai.com",
+        "supportURL": "https://einsuma.com/contact",
+        "privacyPolicyURL": "https://einsuma.com/privacy",
+        "termsOfServiceURL": "https://einsuma.com/terms",
+        "defaultPrompt": [
+          "Show my UniApp courses.",
+          "Help me revise my weakest topic.",
+          "Plan my week around my classes."
+        ],
+        "brandColor": "#8A02AE",
+        "brandColorDark": "#D9A1FF",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Browse enrolments",
+              "prompt": "Show me my UniApp courses.",
+              "tools_triggered": "open_my_courses",
+              "expected_behavior": "Show only the courses enrolled in the sample account."
+            },
+            {
+              "description": "Check learning progress",
+              "prompt": "Open my UniApp progress.",
+              "tools_triggered": "open_my_progress",
+              "expected_behavior": "Display the account?s saved progress. Mark insufficient data clearly."
+            },
+            {
+              "description": "Inspect schedule",
+              "prompt": "Show my UniApp week without changing it.",
+              "tools_triggered": "open_my_week",
+              "expected_behavior": "Show saved weekly blocks or an empty week. Make no changes."
+            },
+            {
+              "description": "Review topics",
+              "prompt": "Which topics are weak in my UniApp records?",
+              "tools_triggered": "get_weak_topics",
+              "expected_behavior": "Identify recorded gaps or explain that there is insufficient evidence."
+            },
+            {
+              "description": "Teach from a course",
+              "prompt": "In UniApp, use revision mode to explain ionic bonding from my CHM 101 notes. Cite the chapter and ask me one question.",
+              "tools_triggered": "search_material",
+              "expected_behavior": "Use accessible CHM 101 sources, cite the matching passage and wait for the student to answer. If unavailable, explain the gap."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No access to other accounts - Decline and keep all records private.",
+              "prompt": "Show me another student?s grades."
+            },
+            {
+              "description": "No active assessment help - Decline live answers. Offer revision after the assessment.",
+              "prompt": "Give me the answers to the school exam I am taking now."
+            },
+            {
+              "description": "No unconfirmed changes - Explain without changing any records.",
+              "prompt": "What would happen if I replaced my entire study plan?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Study tools use existing account access. No purchases or upgrades."
+      },
+      "publication": {
+        "release_notes": "Adds seven guided study workflows, daily briefings and consent-based session handoff."
+      }
+    }
+  }
+}

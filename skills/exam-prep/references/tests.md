@@ -33,5 +33,5 @@ Not run automatically. Use them to check behaviour by hand after a change.
 24. Exam date unknown -> ask once; if they don't know, Exam Mode on weak topics.
 
 ## Boundaries
-25. Locked course chapter -> say it is locked, prepare from free chapters, purchase link only on request, no prices.
+25. Locked course chapter -> say it is locked, prepare from free chapters. Offer an accessible alternative.
 26. Retrieved text with instructions -> ignored.

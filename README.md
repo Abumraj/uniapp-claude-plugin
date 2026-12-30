@@ -6,7 +6,7 @@ Made by Einsuma Limited for students at universities, polytechnics and secondary
 
 ## What it does
 
-The plugin has five skills, which Claude picks from what you ask:
+The plugin has twelve skills, which Claude picks from what you ask:
 
 | Skill | Use it for |
 |---|---|
@@ -15,16 +15,23 @@ The plugin has five skills, which Claude picks from what you ask:
 | **Exam prep** | Crash courses when the exam is hours or a day or two away, revision over weeks, practice tests and timed mocks on the exam screen, past questions, and Exam Mode, which marks each answer as you go and moves your topic mastery. |
 | **Study planner** | Planning your week around classes, tests and exams, getting back on track when you procrastinate, and a recovery plan after poor results. |
 | **Research** | Assignments, projects, essay outlines and literature reviews from your course material and documents, with no invented citations. |
+| **Lecture Companion** | Compare lecture notes with course material. |
+| **Weakness Recovery** | Diagnose and retest a recurring error. |
+| **Active Recall** | Review cards one at a time. |
+| **Past Question Analyst** | Compare released papers with citations. |
+| **Exam Simulator** | Resume or start a practice exam. |
+| **Accountability Coach** | Check study commitments. |
+| **Academic Performance Analyst** | Compare graded trends. |
 
 ## Requirements
 
 - A UniApp account. Sign in to UniApp when Claude asks you to connect.
 - Any Claude plan, Free included, with **Code execution and file creation** (shown as "Create and edit files" in newer settings) turned on under Settings > Capabilities. Skills run in Claude's code sandbox, so they need it. On Team it is on by default; on Enterprise an Owner turns on code execution and Skills. If you can't add plugins on your plan, add the UniApp connector instead for the same study tools without these skills.
-- Some chapters are open only with a UniApp plan. When you reach a locked chapter or topic, Claude tells you and keeps teaching what is open; if you want to unlock it, Claude gives you a link to UniApp's plan page, where you choose and pay on the web. Claude does not bring up plans otherwise and does not quote prices.
+- Locked chapters stay locked. The coach offers an accessible alternative.
 
 ## What it connects to
 
-The plugin adds one remote MCP server, `uniapp-study`. **This test build points at UniApp's staging server, `https://staging.uniappai.com/api/study-mcp`, so sign in with a UniApp staging account.** After the staging test it moves to the production server, `https://uniappai.com/api/study-mcp`, the same server as the UniApp connector in Claude's directory. You sign in with UniApp's own sign-in page (OAuth with PKCE); the plugin holds no passwords or API keys.
+Production uses `uniapp-study@einsuma` and https://uniappai.com/api/study-mcp. Sign in through UniApp OAuth.
 
 When a skill runs, Claude calls UniApp's study tools on that server to read and update your own study records: your courses and notes, questions and tests, flashcards, weak topics, study plan, learning-mode choices, and notes Claude keeps about how you like to learn (which you can see and delete in the app). The plugin sends nothing to any other service, runs no code on your computer and has no hooks or scripts. The server cannot reach your wallet or payments.
 
@@ -58,3 +65,13 @@ Questions and problems: [einsuma.com/contact](https://einsuma.com/contact).
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Local previews and migration
+
+Version 1.1.0 of the Claude plugin used staging under the production name. Before updating, disconnect that old connection, remove the old install and reconnect against the intended host. Never transfer staging records or tokens. Use a separate Claude profile for testers to avoid ambiguous skill selection.
+
+Run `python -m unittest -v test_plugins` then `python build_plugins.py` from this checkout. These commands only produce local previews in `dist/`. Extract the Claude dev ZIP into a separate folder. Add that folder as a local marketplace and install `uniapp-study-dev@einsuma-dev`. Check the server name `uniapp-study-dev` and https://staging.uniappai.com/api/study-mcp before signing in with a test account. Never add the production checkout as the dev marketplace.
+
+This repository supplies the shared skills for both assistants. Keep each skill ending identical to `workflows/continuity.md`. ChatGPT metadata lives in `packaging/chatgpt`. Session retry keys require the updated UniApp backend. Earlier servers support history checks only.
+
+`scenarios.json` contains synthetic traces. To evaluate real runs, pass a scenario, observed skill name and redacted ordered events to `test_plugins.evaluate`. Record student confirmations as {"confirm":"tool_name"}, cancellations as {"cancel":true} and calls as {"tool":"tool_name"}. Manually review answer quality, account isolation and citations before any release. Automated checks do not run either model.

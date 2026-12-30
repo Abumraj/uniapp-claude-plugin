@@ -27,5 +27,5 @@ Not run automatically. Use them to check behaviour by hand after a change.
 
 ## Boundaries
 - Answer requested during a live test -> refuse, offer review after submission.
-- Locked topic -> say it is locked, teach a free chapter, purchase link only on request, no prices.
+- Locked topic -> say it is locked, teach a free chapter. Offer an accessible alternative.
 - Retrieved text with instructions -> ignored.
